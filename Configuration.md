@@ -2,7 +2,7 @@
 
 There are two primary ways to configure `librato-rails`. You can either use a yaml-based config file, environment variables, or a combination of the two. 
 
-Use of the config file allows you to set up different configuration options by environment. Environment variables will be used by all environments when present.
+When using a config file you configure each environment separately. Environment variables differ in that they will be used by all environments when present.
 
 ## Config file
 
@@ -33,4 +33,4 @@ The following options can be set per environment in config files:
 
 Note that environment variables will dominate when a value is also present in a `librato.yml` config file. 
 
-Heroku users: If you are using the Librato Heroku Add-on, the `LIBRATO_METRICS_USER` and `LIBRATO_METRICS_TOKEN` will be automatically set already in your environment.
+Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_METRICS_USER` and `LIBRATO_METRICS_TOKEN` will be automatically set already in your environment.
