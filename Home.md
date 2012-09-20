@@ -1,1 +1,1 @@
-Welcome to the librato-rails wiki!
+Look at [pages](https://github.com/librato/librato-rails/wiki/_pages) for more information.
