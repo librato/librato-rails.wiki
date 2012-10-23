@@ -1,6 +1,6 @@
 ## Configuration options
 
-There are two primary ways to configure `librato-rails`. You can either use a yaml-based config file, environment variables, or a combination of the two. 
+There are two primary ways to configure `librato-rails`. You can either use a yaml-based config file, environment variables, or a combination of the two.
 
 When using a config file you configure each environment separately. Environment variables differ in that they will be used by all environments when present.
 
@@ -31,6 +31,20 @@ The following options can be set per environment in config files:
 * `LIBRATO_METRICS_TOKEN` - the api key of your Librato Metrics account
 * `LIBRATO_METRICS_SOURCE` - the default source metrics will be reported from
 
-Note that environment variables will dominate when a value is also present in a `librato.yml` config file. 
+Note that environment variables will be ignored if a `librato.yml` file is present.
 
 Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_METRICS_USER` and `LIBRATO_METRICS_TOKEN` will be automatically set already in your environment.
+
+## Combining config files and environment variables
+
+If you want to use a `librato.yml` file but still have the versatility of environment variables for setting some features per-environment, you can include environment variables in your config file using erb. For example:
+
+    production:
+      user: <%= ENV['LIBRATO_METRICS_USER'] %>
+      token: <%= ENV['LIBRATO_METRICS_TOKEN'] %>
+    
+    development:
+      user: <%= ENV['LIBRATO_METRICS_USER'] || 'devuser@mysite.com' %>
+      token: <%= ENV['LIBRATO_METRICS_TOKEN'] || 'mydevtoken' %>
+
+Note that you can use any environment variables you wish in this fashion, you are not locked into the standard variables that `librato-rails` would look for if it was inspecting the environment for configuration.
