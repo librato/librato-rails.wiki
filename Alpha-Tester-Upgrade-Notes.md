@@ -1,0 +1,4 @@
+There have been some breaking changes along the way as this library has matured. Here are a few tips if you are upgrading from an alpha version:
+
+ * If you are upgrading from a version prior to the rename to librato-rails, note that *the env variable names for configuration and the name of the config files have changed*. See the new names in the [configuration docs](https://github.com/librato/librato-rails/wiki/Configuration).
+ * Starting with 0.4.0 *all metrics are now submitted as gauges*. If you were using a prior version you will need to manually remove any librato-rails generated metrics which are counters.
