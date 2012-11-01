@@ -1,5 +1,3 @@
-## Configuration options
-
 There are two primary ways to configure `librato-rails`. You can either use a yaml-based config file, environment variables, or a combination of the two.
 
 When using a config file you configure each environment separately. Environment variables differ in that they will be used by all environments when present.
