@@ -24,12 +24,15 @@ The following options can be set per environment in config files:
 * **flush_interval** - how often aggregated metrics will be sent, in seconds (default: 60)
 * **source** - the source metrics will be reported from (default: machine hostname). If you are overriding this you likely want to set it to a different value per host or host group.
 * **prefix** - an optional prefix which will be attached to all metric names reported by librato-rails. For example, if the prefix is set to `foo`, `rails.request.total` will be reported as `foo.rails.request.total`.
+* **log_level** - useful for debugging, default level is `info`, available levels are `[off, error, warn, info, debug, trace]`.
 
 ## Environment variables
 
 * `LIBRATO_METRICS_USER` - the email address of your Librato Metrics account
 * `LIBRATO_METRICS_TOKEN` - the api key of your Librato Metrics account
 * `LIBRATO_METRICS_SOURCE` - the default source metrics will be reported from
+* `LIBRATO_METRICS_PREFIX` - optional prefix, see `prefix` above
+* `LIBRATO_METRICS_LOG_LEVEL` - useful for debugging, see above
 
 Note that environment variables will be ignored if a `librato.yml` file is present.
 
