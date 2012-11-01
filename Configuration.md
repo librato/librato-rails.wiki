@@ -15,7 +15,7 @@ To use a config file, create a file named `librato.yml` in the `config` director
     staging:
       user: 'foo@bar.com'
       token: 'api key'
-      source: 'staging-1'
+      prefix: 'staging'
 
 The following options can be set per environment in config files:
 
