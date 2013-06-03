@@ -26,26 +26,26 @@ The following options can be set per environment in config files:
 
 ## Environment variables
 
-* `LIBRATO_METRICS_USER` - the email address of your Librato Metrics account
-* `LIBRATO_METRICS_TOKEN` - the api key of your Librato Metrics account
-* `LIBRATO_METRICS_SOURCE` - the default source metrics will be reported from
-* `LIBRATO_METRICS_PREFIX` - optional prefix, see `prefix` above
-* `LIBRATO_METRICS_LOG_LEVEL` - useful for debugging, see above
+* `LIBRATO_USER` - the email address of your Librato Metrics account
+* `LIBRATO_TOKEN` - the api key of your Librato Metrics account
+* `LIBRATO_SOURCE` - the default source metrics will be reported from
+* `LIBRATO_PREFIX` - optional prefix, see `prefix` above
+* `LIBRATO_LOG_LEVEL` - useful for debugging, see above
 
 Note that environment variables will be ignored if a `librato.yml` file is present.
 
-Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_METRICS_USER` and `LIBRATO_METRICS_TOKEN` will be automatically set already in your environment.
+Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_USER` and `LIBRATO_TOKEN` will be automatically set already in your environment.
 
 ## Combining config files and environment variables
 
 If you want to use a `librato.yml` file but still have the versatility of environment variables for setting some features per-environment, you can include environment variables in your config file using erb. For example:
 
     production:
-      user: <%= ENV['LIBRATO_METRICS_USER'] %>
-      token: <%= ENV['LIBRATO_METRICS_TOKEN'] %>
+      user: <%= ENV['LIBRATO_USER'] %>
+      token: <%= ENV['LIBRATO_TOKEN'] %>
     
     development:
-      user: <%= ENV['LIBRATO_METRICS_USER'] || 'devuser@mysite.com' %>
-      token: <%= ENV['LIBRATO_METRICS_TOKEN'] || 'mydevtoken' %>
+      user: <%= ENV['LIBRATO_USER'] || 'devuser@mysite.com' %>
+      token: <%= ENV['LIBRATO_TOKEN'] || 'mydevtoken' %>
 
 Note that you can use any environment variables you wish in this fashion, you are not locked into the standard variables that `librato-rails` would look for if it was inspecting the environment for configuration.
