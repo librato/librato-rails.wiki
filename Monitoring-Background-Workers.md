@@ -4,7 +4,9 @@ This model doesn't work well with background workers that run intermittently, ex
 
 ### Disabling librato-rails or librato-rack
 
-Set LIBRATO_AUTORUN=0 in your environment before starting your worker processes and `librato-rails` and `librato-rack` will never report measurements. You may still have access to the collector methods from these libraries (`Librato.increment`, etc) but you shouldn't use them as metrics gathered that way will be lost.
+Set `LIBRATO_AUTORUN=0` in your environment before starting your worker processes and `librato-rails` and `librato-rack` will never report measurements. You may still have access to the collector methods from these libraries (`Librato.increment`, etc) but you shouldn't use them as metrics gathered that way will be lost.
+
+NOTE: `LIBRATO_AUTORUN` was introduced in `librato-rails` 0.10.0 and `librato-rack` 0.4.0
 
 ### Strategies for instrumenting your workers
 
