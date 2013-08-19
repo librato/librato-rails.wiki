@@ -1,6 +1,6 @@
 Welcome to the librato-rails wiki!
 
-Be sure to [read the README](https://github.com/librato/librato-rails/blob/master/README.md) first.
+If you are just getting started with librato-rails, [read the README](https://github.com/librato/librato-rails/blob/master/README.md) first.
 
 Main pages:
 * [Configuration](https://github.com/librato/librato-rails/wiki/Configuration)
