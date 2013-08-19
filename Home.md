@@ -7,5 +7,3 @@ Main pages:
 
 Old pages available for reference:
 * [Alpha Tester Upgrade Notes](https://github.com/librato/librato-rails/wiki/Alpha-Tester-Upgrade-Notes)
-
-View [full list](https://github.com/librato/librato-rails/wiki/_pages) of pages.
