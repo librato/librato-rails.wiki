@@ -23,7 +23,9 @@ If your workers take a while to run you can submit periodically while doing work
 
 [statsd](https://github.com/etsy/statsd/) is a tiny node-based daemon that you can run as a separate process and send UDP packets to as your workers run. We have a [Librato plugin](https://github.com/librato/statsd-librato-backend) that makes it easy to hook up.
 
-This offloads all the work of submission to the statsd daemon so when your workers start or exit doesn't matter anymore. Be sure the set the `countersAsGauges` configuration option to `true` to ensure compatibility with metrics reported by `librato-rails` and `librato-rack`. Then you can use the [statsd-ruby](https://github.com/reinh/statsd) library to report stats inline.
+NOTE: Be sure the set the `countersAsGauges` configuration option to `true` to ensure compatibility with metrics reported by `librato-rails` and `librato-rack`.
+
+This offloads all the work of submission to the statsd daemon so when your workers start or exit doesn't matter anymore. Then you can use the [statsd-ruby](https://github.com/reinh/statsd) library to report stats inline.
 
 *Pros:* Extremely fast, no delay in workers exiting  
 *Cons:* You need to run another process
