@@ -14,7 +14,7 @@ There are a few options to consider when instrumenting your workers:
 
 #### Use librato-metrics
 
-[librato-metrics](https://github.com/librato/librato-metrics) is a lower-level gem that gives you easy access to the Librato API. You can easily [queue up](https://github.com/librato/librato-metrics#sending-measurements) simple metrics, [aggregate info](https://github.com/librato/librato-metrics#sending-measurements) for frequently occurring ops locally before sending and more.
+[librato-metrics](https://github.com/librato/librato-metrics) is a lower-level gem that gives you easy access to the Librato API. You can easily [queue up](https://github.com/librato/librato-metrics#sending-measurements) simple metrics, [aggregate info](https://github.com/librato/librato-metrics#aggregate-measurements) for frequently occurring ops locally before sending and more.
 
 If your workers take a while to run you can submit periodically while doing work or if they are short-lived you can use an [at_exit](http://www.ruby-doc.org/core-2.0/Kernel.html#method-i-at_exit) handler to ensure metrics are submitted right before the process exits.
 
