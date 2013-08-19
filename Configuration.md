@@ -31,8 +31,9 @@ The following options can be set per environment in config files:
 * `LIBRATO_SOURCE` - the default source metrics will be reported from
 * `LIBRATO_PREFIX` - optional prefix, see `prefix` above
 * `LIBRATO_LOG_LEVEL` - useful for debugging, see above
+* `LIBRATO_AUTORUN` - if set to `'0'`, force librato-rails not to start.
 
-Note that environment variables will be ignored if a `librato.yml` file is present.
+Note that most environment variables will be ignored if a `librato.yml` file is present. For convenience `LIBRATO_LOG_LEVEL` and `LIBRATO_AUTORUN` will override values specified in a `librato.yml` file.
 
 Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_USER` and `LIBRATO_TOKEN` will be automatically set already in your environment.
 
