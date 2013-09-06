@@ -40,6 +40,6 @@ If you are on heroku you can't run your own other independent processes so stats
 
 If you are using sidekiq or queue_classic (threaded), `librato-rails` or `librato-rack` may actually be a good fit for your workers. Be sure to [configure using the ENV-variable strategy](https://github.com/librato/librato-rails/wiki/Configuration#environment-variables) as your workers may not be able to find your yaml-based config files.
 
-Newer versions of `librato-rails` and `librato-rack` don't start the background reporter until the process receives its first request. Since your workers will most likely not ever see any requests you need to let the library know to start up the reporter:
+Newer versions of `librato-rails` and `librato-rack` don't start the background reporter until the process receives its first request. Since your workers will most likely not ever see any requests you need to let the library know to start up the reporter. 
 
-TODO: document further s/p lib-rails 0.10.0
+If you are using `librato-rails` set `LIBRATO_AUTORUN=1` in your environment before starting your sidekiq or queue_classic process and this will force the reporter to start during process startup.
