@@ -42,4 +42,4 @@ If you are using sidekiq or queue_classic (threaded), `librato-rails` or `librat
 
 Newer versions of `librato-rails` and `librato-rack` don't start the background reporter until the process receives its first request. Since your workers will most likely not ever see any requests you need to let the library know to start up the reporter. 
 
-If you are using `librato-rails` set `LIBRATO_AUTORUN=1` in your environment before starting your sidekiq or queue_classic process and this will force the reporter to start during process startup.
+If you are using `librato-rails` v0.10.1 or greater you can set `LIBRATO_AUTORUN=1` in your environment before starting your sidekiq or queue_classic process. This will force the reporter to start during process startup.
