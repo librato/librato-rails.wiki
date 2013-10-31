@@ -36,7 +36,7 @@ This offloads all the work of submission to the statsd daemon so when your worke
 
 If you are on heroku you can't run your own other independent processes so statsd is out. Start with librato-metrics and if you find the performance profile isn't a good fit, [send us an email](mailto:support@librato.com) to find out more about some alternative options we're working on. 
 
-### Monitoring long-running threaded workers
+### Monitoring long-running threaded workers (Sidekiq)
 
 If you are using sidekiq or queue_classic (threaded), `librato-rails` or `librato-rack` may actually be a good fit for your workers. Be sure to [configure using the ENV-variable strategy](https://github.com/librato/librato-rails/wiki/Configuration#environment-variables) as your workers may not be able to find your yaml-based config files.
 
