@@ -4,7 +4,7 @@ This model doesn't work well with background workers that run intermittently, ex
 
 ### Disabling librato-rails or librato-rack
 
-With `librato-rails` v0.10+ or `librato-rack` v0.4+ the reporter will no longer start until your first web request. Since worker processes won't service any web requests you can safely include these libraries. There is no need to manually disable either. If you are using an early version please upgrade.
+With `librato-rails` v0.10+ or `librato-rack` v0.4+ the reporter will no longer start until your first web request. Since worker processes won't service any web requests you can safely include these libraries. There is no need to manually disable either. If you are using an earlier version please upgrade.
 
 You may still have access to the collector methods from these libraries (`Librato.increment`, etc) but you shouldn't use them as metrics gathered that way will be lost.
 
