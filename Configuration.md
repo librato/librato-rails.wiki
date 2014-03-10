@@ -31,11 +31,19 @@ The following options can be set per environment in config files:
 * `LIBRATO_SOURCE` - the default source metrics will be reported from
 * `LIBRATO_PREFIX` - optional prefix, see `prefix` above
 * `LIBRATO_LOG_LEVEL` - useful for debugging, see above
-* `LIBRATO_AUTORUN` - if set to `'0'`, forces librato-rails not to start.
+* `LIBRATO_AUTORUN` - if set to `'0'`, forces librato-rails not to start, see more below
 
 Note that most environment variables will be ignored if a `librato.yml` file is present. For convenience `LIBRATO_LOG_LEVEL` and `LIBRATO_AUTORUN` will override values specified in a `librato.yml` file.
 
 Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_USER` and `LIBRATO_TOKEN` will be automatically set already in your environment.
+
+#### More about `LIBRATO_AUTORUN`
+
+`LIBRATO_AUTORUN` was introduced in v0.10 and controls two related behaviors. 
+
+If set to `0` it will prevent the `librato-rails` reporter from starting. Instrumentation classes/methods will still be available for convenience, but nothing will ever be sent to Librato.
+
+If set to `1` it will force the reporter to start immediately, instead of waiting for the process to receive a request. This can be useful with some kinds of background workers, _but_ it will break reporting for processes that receive web requests (normal rails processes) because reporting will start before the environment is fully loaded. More information is available in [Monitoring Background Workers](https://github.com/librato/librato-rails/wiki/Monitoring-Background-Workers#wiki-monitoring-long-running-threaded-workers-sidekiq-etc). 
 
 ## Combining config files and environment variables
 
