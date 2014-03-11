@@ -43,7 +43,7 @@ Heroku users: If you are using the Librato Heroku add-on, the `LIBRATO_USER` and
 
 If set to `0` it will prevent the `librato-rails` reporter from starting. Instrumentation classes/methods will still be available for convenience, but nothing will ever be sent to Librato.
 
-If set to `1` it will force the reporter to start immediately, instead of waiting for the process to receive a request. This can be useful with some kinds of background workers which won't report otherwise. However, _be sure_ not to use this setting with normal rails web processes - reporting will be broken because it is forced to start before the environment is fully loaded.
+If set to `1` it will force the reporter to start immediately, instead of waiting for the process to receive a request. This can be useful with some kinds of background workers which won't report otherwise. However, _be sure_ not to use this setting with normal rails web processes! Reporting will be broken because it is forced to start before the web-serving environment is fully loaded.
 
 See [Monitoring Background Workers](https://github.com/librato/librato-rails/wiki/Monitoring-Background-Workers#wiki-monitoring-long-running-threaded-workers-sidekiq-etc) for more information about using `LIBRATO_AUTORUN` with workers. 
 
