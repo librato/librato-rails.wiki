@@ -20,6 +20,7 @@ The following options can be set per environment in config files:
 * **user** - the email address of your Librato Metrics account
 * **token** - the api key of your Librato Metrics account
 * **source** - the source metrics will be reported from (default: machine hostname). If you are overriding this you likely want to set it to a different value per host or host group.
+* **source_prefix** - an optional prefix that is prepended to all source names reported by librato-rails.
 * **prefix** - an optional prefix which will be attached to all metric names reported by librato-rails. For example, if the prefix is set to `foo`, `rails.request.total` will be reported as `foo.rails.request.total`.
 * **proxy** - HTTP proxy to use when connecting to the Librato API.
 * **log_level** - useful for debugging, default level is `info`, available levels are `[off, error, warn, info, debug, trace]`.
