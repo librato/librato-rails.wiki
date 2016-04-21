@@ -22,6 +22,7 @@ The following options can be set per environment in config files:
 * **source** - the source metrics will be reported from (default: machine hostname). If you are overriding this you likely want to set it to a different value per host or host group.
 * **source_prefix** - an optional prefix that is prepended to all source names reported by librato-rails. An additional [gem](https://github.com/librato/librato-rack-source_prefix) is require for this to function properly.
 * **prefix** - an optional prefix which will be attached to all metric names reported by librato-rails. For example, if the prefix is set to `foo`, `rails.request.total` will be reported as `foo.rails.request.total`.
+* **suites** - specify which metrics librato-rails will report. See more in [Metric Suites](https://github.com/librato/librato-rails#metric-suites)
 * **proxy** - HTTP proxy to use when connecting to the Librato API.
 * **log_level** - useful for debugging, default level is `info`, available levels are `[off, error, warn, info, debug, trace]`.
 * **flush_interval** - how often aggregated metrics will be sent, in seconds (default: 60). Useful in local debugging to force more frequent flushes. Don't use this in production - it will not give you more frequent data on Metrics, but it may affect performance of your application.
@@ -32,6 +33,7 @@ The following options can be set per environment in config files:
 * `LIBRATO_TOKEN` - the api key of your Librato Metrics account
 * `LIBRATO_SOURCE` - the default source metrics will be reported from
 * `LIBRATO_PREFIX` - optional prefix, see `prefix` above
+* `LIBRATO_SUITES` - specify which metrics librato-rails will report. See more in [Metric Suites](https://github.com/librato/librato-rails#metric-suites)
 * `LIBRATO_PROXY` - HTTP proxy to use when connecting to the Librato API (can also use the https_proxy or http_proxy environment variable commonly supported by Linux command line utilities).
 * `LIBRATO_LOG_LEVEL` - useful for debugging, see above
 * `LIBRATO_AUTORUN` - if set to `'0'`, forces librato-rails not to start, see more below
