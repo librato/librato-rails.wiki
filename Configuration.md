@@ -21,8 +21,7 @@ The following options can be set per environment in config files:
 
 * **user** - the email address of your Librato Metrics account
 * **token** - the api key of your Librato Metrics account
-* **source** - the source metrics will be reported from (default: machine hostname). If you are overriding this you likely want to set it to a different value per host or host group.
-* **source_prefix** - an optional prefix that is prepended to all source names reported by librato-rails. An additional [gem](https://github.com/librato/librato-rack-source_prefix) is require for this to function properly.
+* **tags** - the tags metrics will be reported from. (default: `service`, `environment`, `host`). If you are overriding this you likely want to set it to a different value per host or host group.
 * **prefix** - an optional prefix which will be attached to all metric names reported by librato-rails. For example, if the prefix is set to `foo`, `rails.request.total` will be reported as `foo.rails.request.total`.
 * **suites** - specify which metrics librato-rails will report. See more in [Metric Suites](https://github.com/librato/librato-rails#metric-suites)
 * **proxy** - HTTP proxy to use when connecting to the Librato API.
@@ -33,7 +32,7 @@ The following options can be set per environment in config files:
 
 * `LIBRATO_USER` - the email address of your Librato Metrics account
 * `LIBRATO_TOKEN` - the api key of your Librato Metrics account
-* `LIBRATO_SOURCE` - the default source metrics will be reported from
+* `LIBRATO_TAGS` - the default tags metrics will be reported from. Format is comma-separated key=value pairs, e.g. region=us-east,az=b. If not set, `service`, `environment` and `host` of the executing machine is detected and set as default tags
 * `LIBRATO_PREFIX` - optional prefix, see `prefix` above
 * `LIBRATO_SUITES` - specify which metrics librato-rails will report. See more in [Metric Suites](https://github.com/librato/librato-rails#metric-suites)
 * `LIBRATO_PROXY` - HTTP proxy to use when connecting to the Librato API (can also use the https_proxy or http_proxy environment variable commonly supported by Linux command line utilities).
