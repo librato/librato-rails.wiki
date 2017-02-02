@@ -1,4 +1,4 @@
-> Note: Wiki covers configuration for version 2.x. For version 1.x configuration, please visit [Configuration](https://github.com/librato/librato-rails/wiki/Configuration-Version-1.x).
+> Note: Wiki covers configuration for version 2.x. For version 1.x configuration, please visit [Configuration Version 1.x](https://github.com/librato/librato-rails/wiki/Configuration-Version-1.x).
 
 There are two primary ways to configure `librato-rails`. You can either use a yaml-based config file, environment variables, or a combination of the two.
 
